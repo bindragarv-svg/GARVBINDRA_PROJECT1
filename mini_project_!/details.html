@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information</title>
+    <link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+<body>
+    <main>
+        </main>
+    <Script>
+        const p = new URLSearchParams(window.location.search)
+        const id = p.get("id");
+        ids = parseInt(id)
+        console.log(id,typeof ids)
+        let url = `https://dummyjson.com/products/${ids}`
+        fetch(url)
+        .then((res)=>{
+            info = res.json()
+            return info
+        })
+        .then((info)=>{
+            console.log(info)
+            let p = document.createElement('p')
+            p.innerText = info.description
+            p.style.fontStyle ="italic"
+            p.style.fontSize ="20px"
+            p.style.marginLeft ="20px "
+
+            let divm = document.createElement('div')
+            let divi = document.createElement('div')
+            let divc = document.createElement('div')
+            let main = document.querySelector('main')
+            let img = document.createElement('img')
+            let h1 = document.createElement('h1')
+            let price = document.createElement('h2')
+            let rating = document.createElement('h2')
+            let button_buy = document.createElement('button')
+            let button_add = document.createElement('button')
+            let rp = document.createElement('h5')
+            let warranty = document.createElement('h2')
+            let divb = document.createElement("div")
+            let brand = document.createElement('p')
+            let discountpercentage = document.createElement("h2")
+            let quantity = 0
+
+            let divq = document.createElement("div")
+            let b1 = document.createElement("button")
+            let b2 = document.createElement("button")
+            let b3 = document.createElement("button")
+
+            divq.style.width = "300px"
+            divq.style.height = "50px"
+            divq.style.backgroundColor = "white"
+            divq.style.display ="flex"
+            divq.style.flexDirection ="row"
+            b1.innerText = "-"
+            b1.style.width ="70px"
+            b1.style.height ="50px"
+            b1.style.fontSize ="30px"
+            b2.innerText = `QUANTITY : ${quantity}`
+            b2.style.height ="50px"
+            b2.style.fontSize ="20px"
+            b2.style.width ="160px"
+            b3.innerText  = "+"
+            b3.style.height ="50px"
+            b3.style.width ="70px"
+            b3.style.fontSize ="30px"
+
+            divq.append(b1,b2,b3)
+
+
+            rating.innerText = `RATING : ${Math.ceil(info.rating)}/5`
+            discountpercentage.innerText= `DISCOUNT GIVEN : ${Math.ceil(info['discountPercentage'])}%`
+            h1.innerText = info.title 
+            h1.style.marginLeft = "20px"
+            brand.innerText = info.brand
+            price.innerText=`Rs. ${Math.ceil(info.price*95)}/-`
+            button_buy.innerText = "BUY"
+            button_add.innerText = "ADD TO CART"
+            brand.style.fontSize ="30px"
+            img.src = info['images'][0]
+            rp.innerText = info.returnPolicy
+            warranty.innerText = info.warrantyInformation 
+
+            img.style.height ="400px";
+            img.style.width ="400px";
+            img.style.border =" 2px white solid"
+            img.style.borderRadius ="50%"
+            img.style.marginTop ="20px"
+            img.style.backgroundColor ="white"
+            price.className += "stp"
+            discountpercentage.className += "std"
+
+            divb.style.height ="100px";
+            divb.style.width = "1000px"
+            divb.className = "stb"
+            button_add.style.height ="50px"
+            button_buy.style.height ="50px"
+            button_add.className += "bat"
+            button_buy.className +="bbt"
+            main.style.backgroundColor = "white"
+            divc.style.height ="800px"
+            divc.style.width ="970px"
+            divc.className += "styledivc"
+            divm.className += "styledivm"
+            divi.className += "styledivi"
+
+            b1.addEventListener("click" ,()=>{
+                if(quantity >0){
+                    quantity -=1
+                    b2.innerText = `QUANTITY : ${quantity}`
+                }
+            })            
+            b3.addEventListener("click" ,()=>{
+                quantity +=1
+                b2.innerText = `QUANTITY : ${quantity}`
+            })
+            button_buy.addEventListener("click",()=>{
+                if(quantity < info.minimumOrderQuantity){
+                    alert(`SELECT MINIMUM QUANTITY , MINIUMUM QUANTITY IS ${info.minimumOrderQuantity}`)
+                }
+                else{
+                    rate = Math.ceil(info.price *95)
+                    q = parseInt(quantity)
+                    result = rate*q
+                    console.log(rate,q,result)
+                    alert(`${info.title.toUpperCase()} ITEM WITH QUANTITY ${quantity} HAVE BEEN BOOKED OF PRICE Rs. ${result}/-`)
+                    quantity = 0
+                    b2.innerText = `QUANTITY : ${quantity} `
+
+                }
+            })
+            
+            button_add.addEventListener("click",()=>{
+                alert(`${info.title.toUpperCase()} HAS BEEN ADDED TO CART`)
+            })
+
+            divi.append(img,price,discountpercentage)
+            divm.append(h1,p,brand,rating,warranty,rp,divq)
+            divc.append(divi , divm)
+            divc.append(divb)
+            divb.append(button_buy , button_add)
+            main.append(divc)
+
+        })
+        .catch((err)=>{
+            console.log("ERROR!",err)
+        })
+
+        </script>
+</body>
+</html>
